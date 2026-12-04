@@ -1356,7 +1356,11 @@ def has_permission(doc, user=None):
     user = user or frappe.session.user
     if is_admin(user):
         return True
-    if user in (doc.contact, doc.raised_by, doc.owner):
+    if user.lower() in (
+         (doc.contact or "").lower(),
+         (doc.raised_by or "").lower(),
+         (doc.owner or "").lower(),
+):
         return True
     if _is_customer_manager(doc.customer, user):
         return True

@@ -2544,6 +2544,7 @@ class TestHDTicket(FrappeTestCase):
             0,
         )
 
+
         ticket = make_ticket(agent_group="Team B", raised_by=non_agent)
 
         frappe.set_user(agent2)
@@ -2551,6 +2552,13 @@ class TestHDTicket(FrappeTestCase):
         self.assertFalse(has_permission(ticket, user=agent))
         self.assertNotIn("Team B", permission_query(agent))
 
+    def test_permission_case_insensitive_email(self):
+        contact = create_contact("John", "john@example.com")
+        customer = contact["user"]
+
+        ticket = make_ticket(raised_by="John@example.com")
+
+        self.assertTrue(has_permission(ticket, user=customer))
     def test_only_managers_can_delete_a_ticket(self):
         manager = make_agent("ticket_manager@test.com", first_name="Ticket Manager")
         frappe.get_doc("User", manager).add_roles("Agent Manager")
