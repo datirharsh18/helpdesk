@@ -67,7 +67,7 @@
       getRowRoute: (row) => ({
         name: options.rowRoute?.name,
         params: { [options.rowRoute?.prop]: row.name },
-        query: { view: route.query?.view },
+        query: { ...route.query },
       }),
       emptyState,
     }"
@@ -668,13 +668,22 @@ onUnmounted(() => (listFilters.value = null));
 function applyFilters(filters) {
   isViewUpdated.value = true;
   defaultParams.filters = normalizeFilters(filters);
-  list.submit({ ...defaultParams });
+
+  router.push({
+    name: route.name,
+    query: {
+      ...route.query,
+      filters: JSON.stringify(defaultParams.filters),
+    },
+  });
 
   // automatically update filters for default view
   if (!defaultParams.is_default) return;
   handleViewUpdate();
   isViewUpdated.value = false;
 }
+
+
 
 function applySort(order_by: string) {
   isViewUpdated.value = true;
