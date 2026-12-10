@@ -24,7 +24,7 @@ jobs:
   marketplace:
     name: Open the marketplace release PR
     needs: assets
-    if: github.ref_name == 'develop'
+    if: github.repository == 'frappe/helpdesk' && github.ref_name == 'develop'
     uses: frappe/marketplace/.github/workflows/publish-release.yml@main
     with:
       app: helpdesk
